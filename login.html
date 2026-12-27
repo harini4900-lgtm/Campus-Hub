@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassHub | Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="icon.png">
+</head>
+
+<body class="login-page">
+
+    <div class="auth-container">
+
+        <div class="login-icon">🎓</div>
+
+        <h1>Welcome to ClassHub ✨</h1>
+        <p class="login-subtitle">
+            Your College Life, All in One Place.
+        </p>
+
+        <form id="auth-form">
+
+            <div id="signup-details" style="display: none;">
+
+                <label>Full Name</label>
+                <input type="text" id="full-name" placeholder="Enter your name">
+
+                <label>College</label>
+                <input type="text" id="college" list="college-list"
+                    placeholder="Search or enter your college">
+
+                <datalist id="college-list">
+                    <option value="Andhra University College of Engineering">
+                    <option value="GITAM University">
+                    <option value="Gayatri Vidya Parishad College of Engineering">
+                    <option value="Vignan's Institute of Information Technology">
+                    <option value="ANITS">
+                    <option value="RVR & JC College of Engineering">
+                    <option value="KL University">
+                    <option value="SRKR Engineering College">
+                    <option value="JNTU Kakinada">
+                    <option value="JNTU Anantapur">
+                    <option value="VR Siddhartha Engineering College">
+                    <option value="Aditya Engineering College">
+                    <option value="Raghu Engineering College">
+                    <option value="MVGR College of Engineering">
+                    <option value="Lendi Institute of Engineering and Technology">
+                    <option value="Vignan's Foundation for Science Technology and Research">
+                </datalist>
+
+                <label>Branch</label>
+                <input type="text" id="branch" list="branch-list"
+                    placeholder="Search or enter your branch">
+
+                <datalist id="branch-list">
+                    <option value="Computer Science and Engineering (CSE)">
+                    <option value="CSE - Artificial Intelligence and Machine Learning">
+                    <option value="CSE - Data Science">
+                    <option value="CSE - Cyber Security">
+                    <option value="Information Technology (IT)">
+                    <option value="Electronics and Communication Engineering (ECE)">
+                    <option value="Electrical and Electronics Engineering (EEE)">
+                    <option value="Mechanical Engineering">
+                    <option value="Civil Engineering">
+                    <option value="Chemical Engineering">
+                    <option value="Artificial Intelligence and Data Science">
+                    <option value="Computer Science and Design">
+                    <option value="Biotechnology">
+                    <option value="Other">
+                </datalist>
+
+                <label>Study Year</label>
+                <select id="study-year">
+                    <option value="">Select Year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+
+            </div>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                placeholder="Enter your email" required>
+
+            <label>Password</label>
+
+            <div class="password-wrapper">
+                <input type="password" id="password"
+                    placeholder="Enter your password"
+                    required minlength="6">
+
+                <button type="button" id="toggle-password"
+                    class="eye-button" aria-label="Show password">
+                    👁
+                </button>
+            </div>
+
+            <button type="submit" id="login-btn">Login →</button>
+
+            <button type="button" id="signup-btn">
+                Create Account
+            </button>
+
+            <p id="auth-message"></p>
+
+        </form>
+
+        <div class="login-footer">
+            Connect • Learn • Grow
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+
+    <script>
+        const passwordField = document.getElementById("password");
+        const eyeButton = document.getElementById("toggle-password");
+
+        eyeButton.addEventListener("click", function () {
+            const showing = passwordField.type === "password";
+
+            passwordField.type = showing ? "text" : "password";
+            eyeButton.textContent = showing ? "🙈" : "👁";
+
+            eyeButton.setAttribute(
+                "aria-label",
+                showing ? "Hide password" : "Show password"
+            );
+        });
+    </script>
+
+</body>
+</html>
